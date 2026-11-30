@@ -1,8 +1,14 @@
+
 /* =========================================
-   AFT PORTFOLIO — INTERACTIVE SYSTEM
+   AfT — UNIFIED INTERACTIVE SYSTEM
+   Works with index.html and afttechwear.html
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     /* 1. AUTOMATIC COPYRIGHT YEAR */
 
@@ -15,15 +21,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* 2. SCROLL REVEAL ANIMATIONS */
 
-    const revealElements = document.querySelectorAll(
-        ".section-heading, .journey-card, .learning-group, " +
-        ".project-card, .faith-section, .contact, " +
-        ".ecosystem-card, .vision-pillars > div, .about-highlight"
-    );
+    const revealSelectors = [
+        ".hero-content",
+        ".hero-orbit",
+        ".section-heading",
+        ".about-grid",
+        ".journey-card",
+        ".timeline-item",
+        ".learning-group",
+        ".skill-card",
+        ".ecosystem-card",
+        ".project-card",
+        ".vision-pillars > div",
+        ".faith-section",
+        ".contact",
+        ".project-overview",
+        ".project-content",
+        ".lookbook-item",
+        ".design-philosophy",
+        ".manifesto",
+        ".brand-story",
+        ".project-cta"
+    ];
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const revealElements = document.querySelectorAll(
+        revealSelectors.join(",")
+    );
 
     if ("IntersectionObserver" in window && !reducedMotion) {
 
@@ -41,7 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             },
             {
-                threshold: 0.12
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
             }
         );
 
@@ -59,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* 3. ACTIVE NAVIGATION HIGHLIGHT */
+    /* 3. ACTIVE NAVIGATION */
 
     const sections = document.querySelectorAll(
         "main section[id]"
@@ -76,20 +100,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 entries.forEach((entry) => {
 
-                    if (entry.isIntersecting) {
+                    if (!entry.isIntersecting) return;
 
-                        navLinks.forEach((link) => {
-                            link.classList.remove("active");
-                        });
+                    navLinks.forEach((link) => {
+                        link.classList.remove("active");
+                    });
 
-                        const activeLink = document.querySelector(
-                            `.navbar nav a[href="#${entry.target.id}"]`
-                        );
+                    const activeLink = document.querySelector(
+                        `.navbar nav a[href="#${entry.target.id}"]`
+                    );
 
-                        if (activeLink) {
-                            activeLink.classList.add("active");
-                        }
-
+                    if (activeLink) {
+                        activeLink.classList.add("active");
                     }
 
                 });
@@ -107,20 +129,47 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* 4. BACK TO TOP BUTTON */
+    /* 4. SMOOTH INTERNAL NAVIGATION */
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+
+        link.addEventListener("click", (event) => {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: reducedMotion ? "auto" : "smooth",
+                block: "start"
+            });
+
+            if (targetId.length > 1) {
+                history.replaceState(null, "", targetId);
+            }
+
+        });
+
+    });
+
+
+    /* 5. BACK TO TOP */
 
     const backToTop = document.querySelector(".back-to-top");
 
     if (backToTop) {
 
         const updateBackToTop = () => {
-
-            if (window.scrollY > 400) {
-                backToTop.classList.add("show");
-            } else {
-                backToTop.classList.remove("show");
-            }
-
+            backToTop.classList.toggle(
+                "show",
+                window.scrollY > 400
+            );
         };
 
         window.addEventListener(
@@ -134,22 +183,156 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* 5. NAVIGATION LINK BEHAVIOUR */
+    /* 6. INTERACTIVE LOOKBOOK IMAGE VIEWER */
 
-    navLinks.forEach((link) => {
+    const lookbookImages = document.querySelectorAll(
+        ".lookbook-item img"
+    );
 
-        link.addEventListener("click", () => {
+    if (lookbookImages.length > 0) {
 
-            navLinks.forEach((item) => {
-                item.classList.remove("active");
+        const viewer = document.createElement("div");
+
+        viewer.id = "aft-image-viewer";
+
+        viewer.innerHTML = `
+            <button type="button" aria-label="Close image viewer"
+                class="aft-viewer-close">&times;</button>
+            <img src="" alt="Expanded AfTTechWear design">
+            <p class="aft-viewer-caption"></p>
+        `;
+
+        Object.assign(viewer.style, {
+            position: "fixed",
+            inset: "0",
+            zIndex: "99999",
+            display: "none",
+            alignItems: "center",
+            justifyContent: "center",
+            flexDirection: "column",
+            gap: "16px",
+            padding: "24px",
+            background: "rgba(0,0,0,0.94)"
+        });
+
+        const viewerImage = viewer.querySelector("img");
+        const viewerCaption = viewer.querySelector("p");
+        const closeButton = viewer.querySelector("button");
+
+        Object.assign(viewerImage.style, {
+            maxWidth: "100%",
+            maxHeight: "78vh",
+            objectFit: "contain",
+            borderRadius: "8px"
+        });
+
+        Object.assign(closeButton.style, {
+            position: "absolute",
+            top: "18px",
+            right: "22px",
+            border: "0",
+            background: "transparent",
+            color: "#ffffff",
+            fontSize: "38px",
+            cursor: "pointer"
+        });
+
+        Object.assign(viewerCaption.style, {
+            color: "#C8A45E",
+            textAlign: "center",
+            fontSize: "14px"
+        });
+
+        document.body.appendChild(viewer);
+
+        const closeViewer = () => {
+            viewer.style.display = "none";
+            document.body.style.overflow = "";
+        };
+
+        lookbookImages.forEach((img) => {
+
+            img.style.cursor = "zoom-in";
+
+            img.addEventListener("click", () => {
+
+                viewerImage.src = img.currentSrc || img.src;
+                viewerImage.alt = img.alt || "AfTTechWear design";
+
+                const caption = img
+                    .closest(".lookbook-item")
+                    ?.querySelector(".lookbook-info");
+
+                viewerCaption.textContent = caption
+                    ? caption.textContent.trim()
+                    : img.alt;
+
+                viewer.style.display = "flex";
+                document.body.style.overflow = "hidden";
+
             });
-
-            link.classList.add("active");
 
         });
 
+        closeButton.addEventListener("click", closeViewer);
+
+        viewer.addEventListener("click", (event) => {
+            if (event.target === viewer) {
+                closeViewer();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (
+                event.key === "Escape" &&
+                viewer.style.display === "flex"
+            ) {
+                closeViewer();
+            }
+        });
+
+    }
+
+
+    /* 7. INTERACTIVE CARD FEEDBACK */
+
+    const interactiveCards = document.querySelectorAll(
+        ".ecosystem-card, .project-card, .skill-card"
+    );
+
+    interactiveCards.forEach((card) => {
+
+        card.addEventListener("pointerdown", () => {
+            card.classList.add("is-pressed");
+        });
+
+        ["pointerup", "pointerleave", "pointercancel"].forEach(
+            (eventName) => {
+                card.addEventListener(eventName, () => {
+                    card.classList.remove("is-pressed");
+                });
+            }
+        );
+
     });
+
+
+    /* 8. HERO ORBIT ACCESSIBILITY */
+
+    const heroOrbit = document.querySelector(".hero-orbit");
+
+    if (heroOrbit && !reducedMotion) {
+        heroOrbit.classList.add("orbit-active");
+    }
+
+
+    /* 9. PAGE READY */
+
+    document.documentElement.classList.add("aft-ready");
 
 });
 
-/* END OF AFT PORTFOLIO JAVASCRIPT */
+/* =========================================
+   END OF AfT UNIFIED INTERACTIVE SYSTEM
+========================================= */
+       
