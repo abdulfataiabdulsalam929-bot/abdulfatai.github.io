@@ -1,4 +1,4 @@
-/* =========================================
+I'm/* =========================================
    AFT PORTFOLIO — DESIGN SYSTEM
    GROUP 1: FOUNDATION, HEADER & INTRODUCTION
 ========================================= */
@@ -1005,3 +1005,101 @@ main {
 }
 
 /* END OF PORTFOLIO CSS */
+/* =========================================
+   AFT PORTFOLIO — MOBILE & LAYOUT FIXES
+========================================= */
+
+/* Correct colour variable */
+:root {
+    --silver: #bcbab4;
+}
+
+/* Prevent grid content from forcing overflow */
+.skills-grid,
+.ecosystem-grid,
+.projects-grid,
+.vision-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skill-card,
+.learning-group,
+.ecosystem-card,
+.project-card,
+.vision-pillars > div {
+    min-width: 0;
+}
+
+.skill-card h3,
+.skill-card p,
+.learning-group h3,
+.ecosystem-card h3,
+.ecosystem-card p,
+.project-card h3,
+.project-card p {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Improve learning group headings */
+.group-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.group-title > span {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.group-title h3 {
+    margin: 0;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 500;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .skills-grid,
+    .ecosystem-grid,
+    .projects-grid,
+    .vision-pillars {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .learning-group {
+        padding: 22px;
+    }
+
+    .skill-card {
+        padding: 18px;
+    }
+
+    .group-title {
+        align-items: flex-start;
+    }
+
+    .group-title h3 {
+        line-height: 1.25;
+    }
+
+    .ecosystem-card,
+    .project-card {
+        padding: 24px;
+    }
+
+    .vision-pillars > div {
+        padding: 22px;
+    }
+
+    .section-heading h2,
+    .vision-section > h2,
+    .contact h2 {
+        overflow-wrap: anywhere;
+    }
+}
