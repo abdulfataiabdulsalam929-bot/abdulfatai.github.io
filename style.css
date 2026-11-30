@@ -1,47 +1,44 @@
 
-/* =====================================================
-   AFT DIGITAL ATELIER
-   PREMIUM PORTFOLIO + AFTTECHWEAR DESIGN SYSTEM
-   PART 1 OF 3 — FOUNDATION & PORTFOLIO
-===================================================== */
+/* =========================================================
+   ABDULFATAI × AFTTECHWEAR
+   PART 1 OF 3
+   Design foundation and portfolio sections
+========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
-/* 01 — DESIGN TOKENS */
+/* 01. DESIGN FOUNDATION */
 
 :root {
-    --bg: #090b0a;
-    --bg-soft: #101311;
-    --surface: #161a17;
-    --surface-light: #20251f;
+    --bg: #0b0c0d;
+    --bg-soft: #111315;
+    --surface: #17191b;
+    --surface-light: #1d2022;
 
-    --gold: #c9a66b;
-    --gold-light: #e8d0a3;
-    --gold-dark: #8e7042;
+    --gold: #c8a45e;
+    --gold-light: #e2c98e;
+    --cream: #f2eadc;
+    --silver: #b9b9b4;
 
-    --cream: #f3eddf;
-    --muted: #aaa99f;
-    --silver: #c5c6c1;
+    --text: #f3f0e9;
+    --muted: #a5a39d;
+    --line: rgba(242, 234, 220, 0.12);
 
-    --border: rgba(201,166,107,.2);
-    --border-light: rgba(255,255,255,.09);
+    --serif: "Playfair Display", Georgia, serif;
+    --heading: "Manrope", Arial, sans-serif;
+    --body: "DM Sans", Arial, sans-serif;
 
-    --serif: 'Playfair Display', Georgia, serif;
-    --sans: 'DM Sans', Arial, sans-serif;
-    --display: 'Manrope', Arial, sans-serif;
+    --page-width: 1180px;
+    --page-padding: clamp(20px, 6vw, 76px);
 
-    --container: 1160px;
-    --radius: 20px;
-    --radius-small: 12px;
-    --shadow: 0 24px 70px rgba(0,0,0,.35);
+    --radius: 18px;
+    --radius-small: 10px;
+
+    --transition: 250ms ease;
 }
 
-/* 02 — RESET */
-
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
@@ -50,14 +47,13 @@ html {
 }
 
 body {
-    width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
+    min-width: 320px;
     background: var(--bg);
-    color: var(--cream);
-    font-family: var(--sans);
+    color: var(--text);
+    font-family: var(--body);
     font-size: 16px;
-    line-height: 1.75;
+    line-height: 1.7;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -73,289 +69,377 @@ a {
 
 button,
 input,
-textarea,
-select {
+textarea {
     font: inherit;
 }
 
-::selection {
-    color: var(--bg);
-    background: var(--gold);
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* 03 — GENERAL TYPOGRAPHY */
-
-h1,
-h2 {
-    color: var(--cream);
-    font-family: var(--serif);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -.035em;
-}
-
-h3,
-h4 {
-    color: var(--cream);
-    font-family: var(--display);
-    line-height: 1.3;
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 5px;
 }
 
 p {
     color: var(--muted);
 }
 
-section {
-    position: relative;
-    width: 100%;
-    padding: 105px 7%;
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--heading);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
 }
 
-.section-heading {
-    max-width: 760px;
-    margin-bottom: 48px;
-}
-
-.section-heading h2,
-.vision-section > h2,
-.contact h2 {
-    margin-bottom: 17px;
-    font-size: clamp(2.1rem, 5vw, 3.5rem);
-}
-
-.section-heading p {
-    max-width: 650px;
-    line-height: 1.9;
-}
-
-.section-heading::before {
-    display: block;
-    margin-bottom: 17px;
+h1 span,
+h2 span {
     color: var(--gold);
-    content: '✦  AFT / JOURNEY';
-    font-family: var(--display);
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .22em;
 }
 
-/* 04 — NAVIGATION */
+::selection {
+    background: var(--gold);
+    color: #111;
+}
+
+
+/* 02. SHARED NAVIGATION */
 
 .navbar {
-    position: sticky;
-    z-index: 1000;
-    top: 0;
+    width: 100%;
+    min-height: 82px;
+    padding: 18px var(--page-padding);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    min-height: 78px;
-    padding: 12px 7%;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    background: rgba(9,11,10,.94);
+    gap: 24px;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(11, 12, 13, 0.91);
+    border-bottom: 1px solid var(--line);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
 
-.logo,
-.footer-logo {
-    color: var(--cream);
-    font-family: var(--display);
-    font-size: 1.3rem;
+.logo {
+    font-family: var(--heading);
+    font-size: 27px;
     font-weight: 800;
-    letter-spacing: .1em;
+    letter-spacing: -2px;
+    color: var(--cream);
 }
 
-.logo span,
-.footer-logo span {
+.logo span {
     color: var(--gold);
 }
 
 .navbar nav {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 2.4vw, 32px);
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(12px, 2.2vw, 30px);
 }
 
 .navbar nav a {
-    position: relative;
     color: var(--muted);
-    font-size: .78rem;
+    font-size: 12px;
     font-weight: 600;
-    transition: color .3s ease;
+    letter-spacing: 0.04em;
+    transition: color var(--transition);
 }
 
-.navbar nav a:hover,
-.navbar nav a.active {
+.navbar nav a:hover {
     color: var(--gold-light);
 }
 
-.navbar nav a::after {
-    position: absolute;
-    right: 0;
-    bottom: -7px;
-    left: 0;
-    height: 1px;
-    background: var(--gold);
-    content: '';
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .3s ease;
-}
 
-.navbar nav a:hover::after,
-.navbar nav a.active::after {
-    transform: scaleX(1);
-}
-
-/* 05 — BUTTONS */
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 24px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--cream);
-    font-family: var(--display);
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    transition: .3s ease;
-}
-
-.btn.primary {
-    border-color: var(--gold);
-    background: var(--gold);
-    color: #111;
-}
-
-.btn:hover {
-    border-color: var(--gold-light);
-    background: var(--gold-light);
-    color: #111;
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(201,166,107,.14);
-}
-
-/* 06 — PORTFOLIO HERO */
+/* 03. PORTFOLIO HERO */
 
 .hero {
+    position: relative;
+    min-height: 690px;
+    padding: 120px var(--page-padding) 110px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 45px;
-    min-height: 680px;
-    padding-top: 100px;
-    padding-bottom: 100px;
-    background:
-        radial-gradient(ellipse at 80% 45%, rgba(201,166,107,.11), transparent 40%),
-        linear-gradient(120deg, #090b0a, #121613);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 550px;
+    height: 550px;
+    right: -140px;
+    top: 20px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(200, 164, 94, 0.12),
+        transparent 68%
+    );
+    pointer-events: none;
 }
 
 .hero-content {
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
     position: relative;
     z-index: 2;
-    width: min(650px, 100%);
 }
 
-.hero-content h1 {
-    max-width: 720px;
-    margin: 18px 0 24px;
-    font-size: clamp(3rem, 7vw, 6.2rem);
-    line-height: 1.05;
+.eyebrow,
+.hero-intro,
+.project-label,
+.project-number,
+.lookbook-heading > p:first-child,
+.design-philosophy-label,
+.manifesto-label,
+.brand-story-label,
+.project-cta-label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
 }
 
-.hero-content h1 span {
+.hero-intro {
+    margin-top: 32px;
+    color: var(--silver);
+}
+
+.hero h1 {
+    max-width: 850px;
+    margin-top: 15px;
+    font-size: clamp(52px, 9vw, 105px);
+    font-weight: 800;
+    letter-spacing: -0.075em;
+    line-height: 0.99;
+}
+
+.hero h1 span {
     color: var(--gold);
 }
 
-.hero-content p {
-    max-width: 570px;
-    font-size: 1.04rem;
+.hero-text {
+    max-width: 580px;
+    margin-top: 28px;
+    font-size: clamp(15px, 1.6vw, 18px);
     line-height: 1.9;
 }
 
-.hero-content .btn {
-    margin-top: 32px;
+.hero-identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 22px;
+    color: var(--silver);
+    font-size: 12px;
 }
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 35px;
+}
+
+.btn {
+    min-height: 50px;
+    padding: 13px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn.primary {
+    background: var(--gold);
+    color: #15130e;
+}
+
+.btn.primary:hover {
+    background: var(--gold-light);
+}
+
+.btn.secondary {
+    border-color: rgba(200, 164, 94, 0.5);
+    color: var(--cream);
+    background: transparent;
+}
+
+.btn.secondary:hover {
+    background: rgba(200, 164, 94, 0.1);
+    border-color: var(--gold);
+}
+
+.hero-note {
+    margin-top: 27px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #8ba77a;
+    box-shadow: 0 0 12px rgba(139, 167, 122, 0.5);
+    vertical-align: middle;
+}
+
+
+/* 04. HERO ORBIT GRAPHIC */
 
 .hero-orbit {
-    position: relative;
-    flex: 0 0 340px;
-    width: 340px;
-    height: 340px;
-    border: 1px solid rgba(201,166,107,.25);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,166,107,.1), transparent 68%);
-    box-shadow: 0 0 100px rgba(201,166,107,.06);
-}
-
-.hero-orbit::before,
-.hero-orbit::after {
     position: absolute;
-    inset: 28px;
-    border: 1px solid rgba(201,166,107,.2);
-    border-radius: 50%;
-    content: '';
-}
-
-.hero-orbit::after {
-    inset: 65px;
-    border-color: rgba(255,255,255,.12);
-}
-
-.core {
-    position: absolute;
-    z-index: 2;
+    width: 430px;
+    height: 430px;
+    right: 5%;
     top: 50%;
-    left: 50%;
+    transform: translateY(-50%);
     display: grid;
-    width: 100px;
-    height: 100px;
     place-items: center;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    background: var(--surface);
-    color: var(--gold-light);
-    font-family: var(--display);
-    font-size: 1.6rem;
-    font-weight: 800;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 50px rgba(201,166,107,.17);
+    pointer-events: none;
+    opacity: 0.85;
 }
 
-.orbit-one,
-.orbit-two,
-.orbit-three {
+.orbit {
     position: absolute;
-    z-index: 3;
-    width: 13px;
-    height: 13px;
+    border: 1px solid rgba(200, 164, 94, 0.2);
     border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 20px var(--gold);
 }
 
 .orbit-one {
-    top: 15%;
-    left: 48%;
+    width: 100%;
+    height: 100%;
 }
 
 .orbit-two {
-    right: 8%;
-    bottom: 32%;
+    width: 76%;
+    height: 76%;
+    border-style: dashed;
 }
 
 .orbit-three {
-    bottom: 13%;
-    left: 27%;
-    background: var(--cream);
+    width: 53%;
+    height: 53%;
+    border-color: rgba(242, 234, 220, 0.17);
 }
 
-/* 07 — ABOUT */
+.core {
+    width: 145px;
+    height: 145px;
+    border: 1px solid rgba(200, 164, 94, 0.65);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        circle,
+        rgba(200, 164, 94, 0.15),
+        rgba(11, 12, 13, 0.95) 70%
+    );
+    box-shadow: 0 0 70px rgba(200, 164, 94, 0.09);
+}
+
+.core span {
+    font-family: var(--heading);
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    color: var(--gold-light);
+}
+
+.core small {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    left: var(--page-padding);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+
+/* 05. GENERAL PORTFOLIO SECTIONS */
+
+.section {
+    width: 100%;
+    padding: 105px var(--page-padding);
+}
+
+.section > * {
+    max-width: var(--page-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-heading {
+    max-width: var(--page-width);
+    margin: 0 auto 48px;
+}
+
+.section-heading > p {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    margin-top: 13px;
+    font-size: clamp(35px, 5.5vw, 60px);
+    font-weight: 700;
+}
+
+.section-description {
+    max-width: 620px;
+    margin-top: 18px;
+    line-height: 1.9;
+}
+
+
+/* 06. ABOUT */
 
 .about-section {
     background: var(--bg-soft);
@@ -363,431 +447,560 @@ section {
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1.4fr .8fr;
-    gap: 60px;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 65px;
     align-items: start;
 }
 
-.about-main h3 {
-    margin-bottom: 18px;
+.large-copy {
+    color: var(--cream);
     font-family: var(--serif);
-    font-size: 2rem;
-    font-weight: 500;
-}
-
-.about-main p + p {
-    margin-top: 18px;
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.6;
 }
 
 .about-aside {
-    display: grid;
-    gap: 15px;
+    padding: 27px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.aside-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
 
 .principle {
-    padding: 23px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-small);
-    background: var(--surface);
-    transition: .3s ease;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.principle:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
+.principle:last-child {
+    border-bottom: 0;
 }
 
-.principle h3 {
-    margin-bottom: 7px;
-    color: var(--gold-light);
-    font-size: 1rem;
+.principle span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
 }
 
-/* 08 — JOURNEY */
-
-#journey {
-    background: var(--bg);
+.principle p {
+    color: var(--cream);
+    font-size: 14px;
 }
+
+
+/* 07. JOURNEY */
 
 .journey-card {
-    padding: 32px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: linear-gradient(145deg, var(--surface), #101211);
+    max-width: var(--page-width);
+    margin: auto;
+    padding-left: 20px;
+    border-left: 1px solid rgba(200, 164, 94, 0.4);
 }
 
 .timeline-item {
     position: relative;
-    padding: 0 0 35px 30px;
-    border-left: 1px solid var(--border);
+    display: flex;
+    gap: 24px;
+    padding: 0 0 40px 18px;
 }
 
 .timeline-item:last-child {
     padding-bottom: 0;
-    border-left-color: transparent;
 }
 
-.timeline-item::before {
+.timeline-number {
     position: absolute;
-    top: 8px;
-    left: -6px;
-    width: 11px;
-    height: 11px;
-    border: 2px solid var(--gold);
+    left: -27px;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
     border-radius: 50%;
     background: var(--bg);
-    content: '';
+    color: var(--gold);
+    font-size: 8px;
+}
+
+.timeline-item small {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 .timeline-item h3 {
-    margin-bottom: 8px;
-    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--cream);
+    font-size: 22px;
 }
 
 .timeline-item p {
-    font-size: .93rem;
+    max-width: 650px;
 }
 
-/* 09 — SKILLS */
 
-#skills {
-    background: var(--bg-soft);
-}
-
-.learning-group {
-    margin-bottom: 35px;
-    padding: 30px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    background: var(--surface);
-}
-
-.learning-group h3 {
-    margin-bottom: 22px;
-    color: var(--gold-light);
-    font-size: 1.2rem;
-}
+/* 08. SKILLS */
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.group-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 38px 0 18px;
+}
+
+.group-title span {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.group-title h3 {
+    font-size: 18px;
 }
 
 .skill-card {
-    min-width: 0;
-    padding: 23px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-small);
-    background: rgba(255,255,255,.018);
-    transition: .3s ease;
+    min-height: 155px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition:
+        border-color var(--transition),
+        transform var(--transition),
+        background var(--transition);
 }
 
 .skill-card:hover {
-    border-color: var(--gold);
-    background: rgba(201,166,107,.06);
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    border-color: rgba(200, 164, 94, 0.5);
+    background: var(--surface-light);
+}
+
+.skill-card > span {
+    color: var(--gold);
+    font-size: 11px;
 }
 
 .skill-card h3 {
-    margin-bottom: 9px;
-    font-size: .98rem;
+    margin: 13px 0 8px;
+    font-size: 17px;
 }
 
 .skill-card p {
-    font-size: .85rem;
-    overflow-wrap: anywhere;
-}
+    font-size: 13px;
+   }
 
-/* 10 — AFT ECOSYSTEM */
+/* =========================================================
+   PART 2 OF 3
+   Portfolio completion and AfTTechWear project hero
+========================================================= */
 
-#ecosystem {
-    background:
-        radial-gradient(ellipse at 10% 80%, rgba(201,166,107,.07), transparent 35%),
-        var(--bg);
+
+/* 09. ECOSYSTEM */
+
+.ecosystem-section {
+    background: var(--bg-soft);
 }
 
 .ecosystem-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .ecosystem-card {
     position: relative;
+    min-height: 245px;
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    min-height: 220px;
-    padding: 27px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: linear-gradient(145deg, #191c1a, #101211);
-    transition: .35s ease;
-}
+    align-items: flex-start;
 
-.ecosystem-card::after {
-    position: absolute;
-    right: -35px;
-    bottom: -60px;
-    width: 130px;
-    height: 130px;
-    border: 1px solid rgba(201,166,107,.14);
-    border-radius: 50%;
-    content: '';
+    border: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
 }
 
 .ecosystem-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+    border-color: rgba(200, 164, 94, 0.5);
+}
+
+.ecosystem-card.featured {
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(200, 164, 94, 0.13),
+            transparent 48%
+        ),
+        var(--surface);
+    border-color: rgba(200, 164, 94, 0.4);
+}
+
+.ecosystem-card > small {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.ecosystem-index {
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    color: rgba(200, 164, 94, 0.22);
+    font-size: 35px;
+    font-weight: 800;
 }
 
 .ecosystem-card h3 {
-    margin-bottom: 12px;
-    color: var(--gold-light);
-    font-size: 1.12rem;
+    margin: 27px 0 12px;
+    font-size: 25px;
 }
 
 .ecosystem-card p {
-    font-size: .88rem;
+    max-width: 440px;
+    font-size: 14px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: var(--cream);
 }
 
 .project-status {
     display: inline-block;
-    width: fit-content;
-    margin-top: auto;
-    padding-top: 20px;
-    color: var(--gold);
-    font-size: .68rem;
+    margin-top: 18px;
+    color: var(--gold-light);
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: .13em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
 .ecosystem-note {
-    margin-top: 25px;
-    font-size: .86rem;
+    margin-top: 28px;
+    padding: 20px 23px;
+    border-left: 2px solid var(--gold);
+    background: rgba(200, 164, 94, 0.06);
 }
 
-/* 11 — SELECTED PROJECTS */
-
-#projects {
-    background: var(--bg-soft);
+.ecosystem-note span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
 }
+
+
+/* 10. PROJECT CARDS */
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .project-card {
-    min-width: 0;
-    padding: 30px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
+    min-height: 220px;
+    padding: 29px;
+    border: 1px solid var(--line);
     background: var(--surface);
-    transition: .35s ease;
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
 }
 
 .project-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    border-color: rgba(200, 164, 94, 0.45);
+}
+
+.project-card > small {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
 }
 
 .project-card h3 {
-    margin: 15px 0 10px;
-    font-size: 1.2rem;
+    margin: 22px 0 10px;
+    font-size: 23px;
 }
 
 .project-card p {
-    font-size: .91rem;
+    font-size: 14px;
 }
 
-.project-card a {
-    display: inline-block;
-    margin-top: 20px;
-    color: var(--gold-light);
-    font-size: .8rem;
-    font-weight: 700;
-}
 
-/* END OF PART 1 */
+/* 11. LONG-TERM VISION */
 
-/* =====================================================
-   AFT DIGITAL ATELIER
-   PART 2 OF 3 — VISION, FAITH, CONTACT & AFTTECHWEAR
-===================================================== */
-
-/* 12 — 500-YEAR VISION */
-
-#vision {
+.vision-section {
+    position: relative;
     background:
-        radial-gradient(ellipse at center, rgba(201,166,107,.09), transparent 65%),
-        #0d0f0e;
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(200, 164, 94, 0.1),
+            transparent 35%
+        ),
+        #101112;
 }
 
 .vision-top {
-    max-width: 850px;
-    margin-bottom: 42px;
-}
-
-.vision-top h2 {
-    margin-bottom: 20px;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.vision-pillars {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 18px;
-}
-
-.vision-pillars > div {
-    min-width: 0;
-    padding: 28px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: linear-gradient(145deg, var(--surface), #101211);
-    transition: .3s ease;
-}
-
-.vision-pillars > div:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
-}
-
-.vision-pillars h3 {
-    margin-bottom: 12px;
-    color: var(--gold-light);
-    font-size: 1.1rem;
-}
-
-.vision-pillars p {
-    font-size: .9rem;
-}
-
-/* 13 — FAITH & PURPOSE */
-
-#faith {
-    background: var(--bg-soft);
-}
-
-.faith-content {
-    max-width: 850px;
-    padding: clamp(28px, 6vw, 60px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background:
-        radial-gradient(ellipse at top right, rgba(201,166,107,.1), transparent 45%),
-        var(--surface);
-    text-align: center;
-}
-
-.faith-content h2 {
-    margin-bottom: 22px;
-    font-size: clamp(2rem, 5vw, 3.3rem);
-}
-
-.faith-content p {
-    max-width: 680px;
-    margin: 0 auto 16px;
-    line-height: 1.95;
-}
-
-.faith-content .faith-highlight {
-    margin-top: 28px;
-    color: var(--gold-light);
-    font-family: var(--serif);
-    font-size: clamp(1.2rem, 3vw, 1.7rem);
-    font-style: italic;
-}
-
-/* 14 — CONTACT */
-
-#contact {
-    background:
-        radial-gradient(ellipse at 90% 20%, rgba(201,166,107,.09), transparent 40%),
-        var(--bg);
-}
-
-.contact {
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.contact p {
-    max-width: 600px;
-    margin: 0 auto 25px;
-}
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-.contact-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 45px;
-    padding: 10px 19px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--gold-light);
-    font-size: .82rem;
-    font-weight: 600;
-    transition: .3s ease;
-}
-
-.contact-links a:hover {
-    border-color: var(--gold);
-    background: rgba(201,166,107,.1);
-    transform: translateY(-3px);
-}
-
-/* 15 — FOOTER */
-
-footer {
-    padding: 35px 7%;
-    border-top: 1px solid var(--border-light);
-    background: #080a09;
-}
-
-.footer-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    max-width: var(--container);
-    margin: 0 auto;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
 }
 
-footer p {
-    font-size: .8rem;
-    text-align: right;
+.vision-top span {
+    font-family: var(--serif);
+    font-size: clamp(70px, 12vw, 150px);
+    line-height: 1;
+    color: rgba(200, 164, 94, 0.2);
+}
+
+.vision-section h2 {
+    margin-top: 15px;
+    font-size: clamp(40px, 7vw, 78px);
+}
+
+.vision-text {
+    max-width: 680px;
+    margin-top: 25px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.vision-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 48px;
+}
+
+.vision-pillars > div {
+    padding: 23px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.vision-pillars span {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.vision-pillars h3 {
+    margin: 14px 0 8px;
+    font-size: 19px;
+}
+
+.vision-pillars p {
+    font-size: 13px;
+}
+
+.vision-footnote {
+    margin-top: 28px;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 17px;
+}
+
+
+/* 12. FAITH AND VALUES */
+
+.faith-section {
+    padding: 105px var(--page-padding);
+    text-align: center;
+    background: #0e100f;
+}
+
+.faith-section > * {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.faith-symbol {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 23px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(200, 164, 94, 0.45);
+    border-radius: 50%;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 27px;
+}
+
+.faith-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.faith-section h2 {
+    margin-top: 22px;
+    font-size: clamp(34px, 5vw, 55px);
+}
+
+.faith-text {
+    margin-top: 23px;
+    line-height: 1.9;
+}
+
+.values {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.values span {
+    padding: 9px 17px;
+    border: 1px solid rgba(200, 164, 94, 0.35);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-size: 11px;
+}
+
+
+/* 13. CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact > p:first-child {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+}
+
+.contact h2 {
+    margin-top: 15px;
+    font-size: clamp(38px, 6vw, 65px);
+}
+
+.contact-description {
+    max-width: 580px;
+    margin: 20px auto 28px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.contact-social {
+    padding: 10px 17px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.contact-social:hover {
+    color: var(--gold-light);
+    border-color: var(--gold);
+}
+
+
+/* 14. PORTFOLIO FOOTER */
+
+.footer {
+    padding: 45px var(--page-padding) 25px;
+    border-top: 1px solid var(--line);
+    background: #080909;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-family: var(--heading);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.footer > p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+}
+
+.footer-values {
+    color: var(--gold-light);
 }
 
 .back-to-top {
     position: fixed;
-    z-index: 900;
     right: 22px;
     bottom: 22px;
+    z-index: 90;
+
+    width: 43px;
+    height: 43px;
     display: grid;
-    width: 45px;
-    height: 45px;
     place-items: center;
-    border: 1px solid var(--gold);
+
+    border: 1px solid rgba(200, 164, 94, 0.5);
     border-radius: 50%;
-    background: var(--surface);
+    background: rgba(17, 19, 21, 0.94);
     color: var(--gold-light);
-    transition: .3s ease;
+    font-size: 18px;
+
+    transition: var(--transition);
 }
 
 .back-to-top:hover {
@@ -795,855 +1008,832 @@ footer p {
     color: #111;
 }
 
-/* =====================================================
-   AFTTECHWEAR — FASHION BRAND EXPERIENCE
-===================================================== */
 
-/* 16 — STORE FOUNDATION */
+/* 15. AFTTECHWEAR PROJECT HERO */
 
-body:has(.announcement-bar),
-body:has(.store-hero) {
-    background: #0a0a09;
-}
-
-.announcement-bar {
-    padding: 9px 15px;
-    background: var(--gold);
-    color: #15130e;
-    font-family: var(--display);
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-align: center;
-    text-transform: uppercase;
-}
-
-.store-header,
-.store-navbar {
-    position: sticky;
-    z-index: 1000;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    min-height: 78px;
-    padding: 12px 7%;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    background: rgba(10,10,9,.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-}
-
-.store-logo,
-.brand-logo {
-    color: var(--cream);
-    font-family: var(--display);
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: .1em;
-}
-
-.store-logo span,
-.brand-logo span {
-    color: var(--gold);
-}
-
-.store-header nav,
-.store-navbar nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 25px;
-}
-
-.store-header nav a,
-.store-navbar nav a {
-    color: var(--muted);
-    font-size: .8rem;
-    transition: color .3s ease;
-}
-
-.store-header nav a:hover,
-.store-navbar nav a:hover {
-    color: var(--gold-light);
-}
-
-/* 17 — STORE HERO */
-
-.store-hero {
+.project-page {
     position: relative;
+    min-height: 530px;
+    padding: 110px var(--page-padding) 85px;
     display: flex;
-    align-items: center;
-    min-height: 680px;
-    padding: 100px 8%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
     overflow: hidden;
-    background:
-        linear-gradient(90deg, rgba(0,0,0,.91), rgba(0,0,0,.3)),
-        radial-gradient(ellipse at 80% 40%, rgba(201,166,107,.16), transparent 45%),
-        #111311;
+    isolation: isolate;
 }
 
-.store-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 700px;
+.project-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 500px;
+    height: 500px;
+    right: -100px;
+    top: -80px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(200, 164, 94, 0.13),
+        transparent 68%
+    );
 }
 
-.store-hero h1 {
-    margin: 20px 0;
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    line-height: 1.02;
+.project-page > * {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.store-hero h1 span {
+.project-page h1 {
+    margin-top: 19px;
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+}
+
+.project-page h1 span {
     color: var(--gold);
 }
 
-.store-hero p {
-    max-width: 560px;
-    font-size: 1rem;
+.project-page .project-status {
+    margin-top: 23px;
+}
+
+.project-intro {
+    max-width: 650px;
+    margin-top: 23px;
+    font-size: clamp(15px, 2vw, 19px);
     line-height: 1.9;
 }
 
-.store-hero .btn {
-    margin-top: 28px;
-}
-
-/* 18 — BRAND STATEMENT */
-
-.brand-statement,
-.statement-section {
-    padding: 100px 8%;
-    background: #111411;
-    text-align: center;
-}
-
-.brand-statement h2,
-.statement-section h2 {
-    max-width: 850px;
-    margin: 0 auto 22px;
-    font-size: clamp(2rem, 5vw, 3.7rem);
-}
-
-.brand-statement p,
-.statement-section p {
-    max-width: 650px;
-    margin: 0 auto;
-}
-
-/* 19 — COLLECTIONS */
-
-.collections,
-.collection-section {
-    padding: 100px 7%;
-    background: #0a0b0a;
-}
-
-.collection-grid,
-.collections-grid,
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 22px;
-}
-
-.collection-card,
-.product-card,
-.collection-item {
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-small);
-    background: var(--surface);
-    transition: .35s ease;
-}
-
-.collection-card:hover,
-.product-card:hover,
-.collection-item:hover {
-    border-color: var(--gold);
-    transform: translateY(-6px);
-}
-
-.collection-card img,
-.product-card img,
-.collection-item img {
+.project-meta {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    transition: transform .6s ease;
-}
-
-.collection-card:hover img,
-.product-card:hover img,
-.collection-item:hover img {
-    transform: scale(1.04);
-}
-
-.collection-card h3,
-.product-card h3,
-.collection-item h3 {
-    padding: 19px 19px 5px;
-    font-size: 1.05rem;
-}
-
-.collection-card p,
-.product-card p,
-.collection-item p {
-    padding: 0 19px 20px;
-    font-size: .85rem;
-}
-
-/* 20 — CRAFTSMANSHIP */
-
-.craftsmanship,
-.craft-section {
-    padding: 100px 7%;
-    background: var(--bg-soft);
-}
-
-.craft-grid {
+    max-width: 1000px;
+    margin: 55px auto 0;
+    padding-top: 25px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 25px;
-    align-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    border-top: 1px solid var(--line);
 }
 
-.craft-grid img,
-.craft-image img {
-    width: 100%;
-    max-height: 580px;
-    border-radius: var(--radius);
-    object-fit: cover;
+.project-meta small {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
 }
 
-.craft-copy h2 {
-    margin-bottom: 20px;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-}
-
-.craft-copy p + p {
-    margin-top: 15px;
-}
-
-/* 21 — INNOVATION */
-
-.innovation,
-.innovation-section {
-    padding: 100px 7%;
-    background:
-        radial-gradient(ellipse at 80% 20%, rgba(201,166,107,.09), transparent 40%),
-        #0b0d0b;
-}
-
-.innovation-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 18px;
-}
-
-.innovation-card {
-    min-width: 0;
-    padding: 27px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-small);
-    background: var(--surface);
-}
-
-.innovation-card h3 {
-    margin-bottom: 12px;
-    color: var(--gold-light);
-}
-
-.innovation-card p {
-    font-size: .88rem;
-}
-
-/* 22 — CUSTOM ORDER */
-
-.custom-order,
-.order-section {
-    padding: 100px 7%;
-    background: var(--bg-soft);
-}
-
-.custom-order form,
-.order-section form {
-    display: grid;
-    gap: 18px;
-    max-width: 700px;
-    margin: 35px auto 0;
-}
-
-.custom-order label,
-.order-section label {
+.project-meta p {
+    margin-top: 7px;
     color: var(--cream);
-    font-size: .86rem;
+    font-size: 13px;
+}
+
+.project-overview {
+    padding: 28px var(--page-padding);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+}
+
+.project-overview > div {
+    max-width: 300px;
+    width: 100%;
+    margin: auto;
+}
+
+.project-overview span {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.project-overview strong {
+    display: block;
+    margin-top: 7px;
+    color: var(--cream);
+    font-size: 14px;
     font-weight: 600;
 }
 
-.custom-order input,
-.custom-order select,
-.custom-order textarea,
-.order-section input,
-.order-section select,
-.order-section textarea {
+/* =========================================================
+   PART 3 OF 3
+   AfTTechWear sections + responsive layouts
+========================================================= */
+
+
+/* 16. PROJECT CONTENT */
+
+.project-content {
     width: 100%;
-    min-height: 48px;
-    padding: 13px 15px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    outline: none;
-    background: #111411;
-    color: var(--cream);
+    max-width: 900px;
+    margin: auto;
+    padding: 95px var(--page-padding);
 }
 
-.custom-order textarea,
-.order-section textarea {
-    min-height: 130px;
-    resize: vertical;
+.project-number {
+    margin-bottom: 23px;
 }
 
-.custom-order input:focus,
-.custom-order select:focus,
-.custom-order textarea:focus,
-.order-section input:focus,
-.order-section select:focus,
-.order-section textarea:focus {
+.project-content h2 {
+    max-width: 750px;
+    font-size: clamp(36px, 6vw, 62px);
+}
+
+.project-content > p:not(.project-number) {
+    max-width: 720px;
+    margin-top: 22px;
+    line-height: 1.95;
+}
+
+.project-list {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.project-list span {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--silver);
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.project-list span:hover {
     border-color: var(--gold);
+    color: var(--gold-light);
 }
 
-.custom-order button,
-.order-section button {
-    width: fit-content;
+
+/* 17. LOOKBOOK */
+
+.lookbook {
+    padding: 100px var(--page-padding);
+    background: var(--bg-soft);
+}
+
+.lookbook-heading {
+    max-width: var(--page-width);
+    margin: 0 auto 45px;
+}
+
+.lookbook-heading h2 {
+    margin-top: 15px;
+    font-size: clamp(38px, 6vw, 65px);
+}
+
+.lookbook-intro {
+    max-width: 600px;
+    margin-top: 20px;
+    line-height: 1.9;
+}
+
+.lookbook-grid {
+    max-width: var(--page-width);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.lookbook-item {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.lookbook-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(200, 164, 94, 0.55);
+}
+
+.image-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(200, 164, 94, 0.1),
+            transparent 60%
+        ),
+        #1b1d1e;
+}
+
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms ease;
+}
+
+.lookbook-item:hover .image-placeholder img {
+    transform: scale(1.045);
+}
+
+.lookbook-info {
+    padding: 23px;
+}
+
+.lookbook-info small {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+}
+
+.lookbook-info h3 {
+    margin-top: 10px;
+    font-size: 23px;
+}
+
+.lookbook-info p {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+
+/* 18. DESIGN PHILOSOPHY */
+
+.design-philosophy {
+    padding: 100px var(--page-padding);
+    display: grid;
+    grid-template-columns: 0.65fr 1.5fr;
+    gap: 45px;
+    border-bottom: 1px solid var(--line);
+}
+
+.design-philosophy-label {
+    padding-top: 10px;
+}
+
+.design-philosophy-content h2,
+.brand-story-content h2 {
+    font-size: clamp(37px, 5.5vw, 60px);
+}
+
+.design-philosophy-content > p,
+.brand-story-content > p {
+    max-width: 650px;
+    margin-top: 22px;
+    line-height: 1.9;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 42px;
+}
+
+.philosophy-grid > div {
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.philosophy-grid span {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.philosophy-grid h3 {
+    margin: 15px 0 9px;
+    font-size: 18px;
+}
+
+.philosophy-grid p {
+    font-size: 12px;
+}
+
+
+/* 19. MANIFESTO */
+
+.manifesto {
+    padding: 100px var(--page-padding);
+    display: grid;
+    grid-template-columns: 0.65fr 1.5fr;
+    gap: 45px;
+    background:
+        radial-gradient(
+            circle at 90% 50%,
+            rgba(200, 164, 94, 0.09),
+            transparent 38%
+        ),
+        #101112;
+}
+
+.manifesto-label,
+.brand-story-label {
+    padding-top: 10px;
+}
+
+.manifesto-main {
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(34px, 5.5vw, 65px);
+    line-height: 1.3;
+}
+
+.manifesto-main span {
+    display: block;
+    color: var(--gold);
+}
+
+.manifesto-lines {
+    margin-top: 38px;
+    border-top: 1px solid var(--line);
+}
+
+.manifesto-lines p {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--silver);
+    font-size: 14px;
+}
+
+
+/* 20. BRAND STORY */
+
+.brand-story {
+    padding: 100px var(--page-padding);
+    display: grid;
+    grid-template-columns: 0.65fr 1.5fr;
+    gap: 45px;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* 21. PROJECT BACK AND CTA */
+
+.project-back {
+    padding: 60px var(--page-padding);
+    text-align: center;
+}
+
+.project-cta {
+    padding: 90px var(--page-padding);
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at 50% 0,
+            rgba(200, 164, 94, 0.13),
+            transparent 55%
+        ),
+        #111314;
+    border-top: 1px solid var(--line);
+}
+
+.project-cta > * {
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.project-cta h2 {
+    margin-top: 20px;
+    font-size: clamp(38px, 6vw, 65px);
+}
+
+.project-cta-text {
+    margin-top: 20px;
+    line-height: 1.9;
+}
+
+.project-cta-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cta-button {
     min-height: 48px;
-    padding: 12px 25px;
-    border: 0;
-    border-radius: 4px;
+    padding: 13px 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
     background: var(--gold);
     color: #111;
+    font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
+    transition: var(--transition);
 }
 
-/* END OF PART 2 */
-
-/* =====================================================
-   AFT DIGITAL ATELIER
-   PART 3 OF 3 — RESPONSIVE ENGINEERING
-===================================================== */
-
-/* 23 — GLOBAL OVERFLOW PROTECTION */
-
-html,
-body {
-    max-width: 100%;
-    overflow-x: clip;
+.cta-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
 }
 
-section,
-header,
-footer,
-main,
-nav,
-article,
-div {
-    min-width: 0;
+.cta-button.secondary {
+    background: transparent;
+    color: var(--gold-light);
 }
 
-h1,
-h2,
-h3,
-h4,
-p,
-a,
-span {
-    overflow-wrap: break-word;
+.cta-button.secondary:hover {
+    background: rgba(200, 164, 94, 0.1);
 }
 
-img,
-video,
-iframe {
-    max-width: 100%;
+
+/* AFTTECHWEAR FOOTER */
+
+body > footer:not(.footer) {
+    padding: 28px var(--page-padding);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    background: #080909;
+    font-size: 11px;
 }
 
-/* 24 — REVEAL ANIMATIONS */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-        opacity .7s ease,
-        transform .7s ease;
+body > footer:not(.footer) p {
+    margin: 0;
 }
 
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
 
-@keyframes gentleFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
+/* =========================================================
+   22. TABLET RESPONSIVENESS
+========================================================= */
 
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-@keyframes softGlow {
-    0%, 100% {
-        box-shadow: 0 0 25px rgba(201,166,107,.08);
-    }
-
-    50% {
-        box-shadow: 0 0 50px rgba(201,166,107,.18);
-    }
-}
-
-.hero-orbit {
-    animation: gentleFloat 7s ease-in-out infinite;
-}
-
-.core {
-    animation: softGlow 5s ease-in-out infinite;
-}
-
-/* 25 — LARGE TABLETS */
-
-@media (max-width: 1050px) {
-
-    section {
-        padding: 85px 5%;
-    }
-
-    .navbar,
-    .store-header,
-    .store-navbar {
-        padding-right: 5%;
-        padding-left: 5%;
-    }
-
-    .navbar nav {
-        gap: 15px;
-    }
-
-    .navbar nav a {
-        font-size: .72rem;
-    }
+@media (max-width: 900px) {
 
     .hero {
-        gap: 25px;
-        min-height: 590px;
+        min-height: 620px;
     }
 
     .hero-orbit {
-        flex-basis: 280px;
-        width: 280px;
-        height: 280px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-    }
-
-    .ecosystem-grid,
-    .innovation-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-    }
-
-    .collection-grid,
-    .collections-grid,
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-    }
-}
-
-/* 26 — TABLETS AND SMALL LAPTOPS */
-
-@media (max-width: 768px) {
-
-    section {
-        padding: 75px 6%;
-    }
-
-    .navbar {
-        position: relative;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        padding: 17px 6%;
-    }
-
-    .navbar nav {
-        width: 100%;
-        gap: 10px 18px;
-        flex-wrap: wrap;
-    }
-
-    .navbar nav a {
-        padding: 5px 0;
-        font-size: .75rem;
-    }
-
-    .hero {
-        flex-direction: column;
-        align-items: flex-start;
-        min-height: auto;
-        padding-top: 85px;
-        padding-bottom: 80px;
-    }
-
-    .hero-content {
-        width: 100%;
-    }
-
-    .hero-orbit {
-        align-self: center;
-        flex: none;
-        width: 250px;
-        height: 250px;
-        margin-top: 25px;
+        width: 310px;
+        height: 310px;
+        right: -70px;
+        opacity: 0.35;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
     }
 
-    .about-aside {
-        grid-template-columns: repeat(2, minmax(0,1fr));
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .vision-pillars,
-    .projects-grid,
-    .craft-grid {
+    .vision-pillars {
         grid-template-columns: 1fr;
     }
 
-    .store-header,
-    .store-navbar {
-        position: relative;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        padding: 18px 6%;
+    .design-philosophy,
+    .manifesto,
+    .brand-story {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .store-header nav,
-    .store-navbar nav {
-        gap: 10px 18px;
+    .philosophy-grid {
+        grid-template-columns: 1fr;
     }
 
-    .store-hero {
-        min-height: 540px;
-        padding: 80px 6%;
-    }
-
-    .brand-statement,
-    .statement-section {
-        padding: 75px 6%;
-    }
-
-    .craft-grid {
-        gap: 30px;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    footer p {
-        text-align: left;
+    .project-page {
+        min-height: 500px;
     }
 }
 
-/* 27 — MOBILE PHONES */
+
+/* =========================================================
+   23. MOBILE RESPONSIVENESS
+========================================================= */
 
 @media (max-width: 600px) {
+
+    :root {
+        --page-padding: 20px;
+    }
 
     body {
         font-size: 15px;
     }
 
-    section {
-        padding: 65px 20px;
-    }
-
     .navbar {
-        padding: 16px 20px;
+        min-height: 70px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 12px;
     }
 
     .logo {
-        font-size: 1.15rem;
+        font-size: 23px;
+        flex-shrink: 0;
     }
 
     .navbar nav {
-        gap: 8px 15px;
+        gap: 12px;
     }
 
     .navbar nav a {
-        font-size: .7rem;
+        font-size: 10px;
     }
 
     .hero {
-        gap: 20px;
-        padding: 70px 20px;
+        min-height: 650px;
+        padding-top: 90px;
+        padding-bottom: 90px;
     }
 
-    .hero-content h1 {
-        font-size: clamp(2.7rem, 12vw, 4.2rem);
-        line-height: 1.08;
+    .hero h1 {
+        font-size: clamp(48px, 13vw, 70px);
     }
 
-    .hero-content p {
-        font-size: .94rem;
+    .hero-intro {
+        margin-top: 25px;
+    }
+
+    .hero-text {
+        font-size: 14px;
     }
 
     .hero-orbit {
-        width: 210px;
-        height: 210px;
-    }
-
-    .hero-orbit::before {
-        inset: 20px;
-    }
-
-    .hero-orbit::after {
-        inset: 48px;
+        width: 230px;
+        height: 230px;
+        top: auto;
+        right: -75px;
+        bottom: 10px;
+        transform: none;
+        opacity: 0.22;
     }
 
     .core {
-        width: 75px;
-        height: 75px;
-        font-size: 1.3rem;
+        width: 95px;
+        height: 95px;
+    }
+
+    .core span {
+        font-size: 25px;
+    }
+
+    .core small {
+        font-size: 6px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .btn {
+        min-height: 46px;
+        padding: 12px 17px;
+        font-size: 11px;
+    }
+
+    .scroll-indicator {
+        bottom: 18px;
+        font-size: 9px;
+    }
+
+    .section {
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
     .section-heading {
-        margin-bottom: 32px;
+        margin-bottom: 35px;
     }
 
-    .section-heading h2,
-    .vision-section > h2,
-    .contact h2 {
-        font-size: clamp(2rem, 9vw, 2.8rem);
+    .section-heading h2 {
+        font-size: 37px;
     }
 
-    .section-heading p {
-        font-size: .91rem;
-    }
-
-    .about-main h3 {
-        font-size: 1.65rem;
+    .large-copy {
+        font-size: 24px;
     }
 
     .about-aside {
-        grid-template-columns: 1fr;
+        padding: 21px;
     }
 
-    .principle {
-        padding: 20px;
-    }
-
-    .journey-card {
-        padding: 23px 18px;
-    }
-
-    .learning-group {
-        margin-bottom: 22px;
-        padding: 20px 16px;
+    .timeline-item h3 {
+        font-size: 19px;
     }
 
     .skills-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
     }
 
     .skill-card {
-        padding: 20px;
+        min-height: 130px;
     }
 
     .ecosystem-grid,
-    .innovation-grid,
-    .projects-grid,
-    .vision-pillars {
+    .projects-grid {
         grid-template-columns: 1fr;
-        gap: 15px;
     }
 
-    .ecosystem-card,
-    .project-card,
-    .vision-pillars > div,
-    .innovation-card {
-        padding: 23px 20px;
+    .ecosystem-card {
+        min-height: 215px;
+        padding: 23px;
     }
 
-    .faith-content {
-        padding: 28px 19px;
+    .project-card {
+        min-height: 190px;
+        padding: 23px;
     }
 
-    .contact-links {
+    .vision-top span {
+        font-size: 80px;
+    }
+
+    .vision-section h2 {
+        font-size: 43px;
+    }
+
+    .faith-section {
+        padding: 80px 20px;
+    }
+
+    .faith-section h2 {
+        font-size: 36px;
+    }
+
+    .contact h2 {
+        font-size: 42px;
+    }
+
+    .footer-bottom {
         flex-direction: column;
-        align-items: stretch;
     }
 
-    .contact-links a {
-        width: 100%;
+    /* AFTTECHWEAR MOBILE */
+
+    .project-page {
+        min-height: auto;
+        padding-top: 85px;
+        padding-bottom: 65px;
     }
 
-    .footer-content {
-        gap: 13px;
+    .project-page h1 {
+        font-size: clamp(48px, 13vw, 68px);
+        overflow-wrap: anywhere;
     }
 
-    .back-to-top {
-        right: 15px;
-        bottom: 15px;
-        width: 42px;
-        height: 42px;
+    .project-intro {
+        font-size: 15px;
     }
 
-    /* AfTTechWear mobile */
-
-    .announcement-bar {
-        padding: 9px 12px;
-        font-size: .63rem;
-        letter-spacing: .08em;
+    .project-meta {
+        margin-top: 38px;
+        grid-template-columns: 1fr;
+        gap: 19px;
     }
 
-    .store-header,
-    .store-navbar {
-        padding: 16px 20px;
+    .project-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 28px;
+        padding-bottom: 28px;
     }
 
-    .store-header nav,
-    .store-navbar nav {
-        gap: 9px 15px;
+    .project-overview > div {
+        max-width: none;
     }
 
-    .store-header nav a,
-    .store-navbar nav a {
-        font-size: .73rem;
+    .project-content {
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
-    .store-logo,
-    .brand-logo {
-        font-size: 1.15rem;
+    .project-content h2 {
+        font-size: 39px;
     }
 
-    .store-hero {
-        min-height: 500px;
-        padding: 75px 20px;
+    .lookbook {
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
-    .store-hero h1 {
-        font-size: clamp(2.8rem, 12vw, 4.3rem);
-    }
-
-    .store-hero p {
-        font-size: .93rem;
-    }
-
-    .brand-statement,
-    .statement-section,
-    .collections,
-    .collection-section,
-    .craftsmanship,
-    .craft-section,
-    .innovation,
-    .innovation-section,
-    .custom-order,
-    .order-section {
-        padding: 70px 20px;
-    }
-
-    .brand-statement h2,
-    .statement-section h2 {
-        font-size: clamp(2rem, 9vw, 2.8rem);
-    }
-
-    .collection-grid,
-    .collections-grid,
-    .product-grid {
+    .lookbook-grid {
         grid-template-columns: 1fr;
         gap: 18px;
     }
 
-    .collection-card img,
-    .product-card img,
-    .collection-item img {
+    .lookbook-heading h2 {
+        font-size: 42px;
+    }
+
+    .image-placeholder {
         aspect-ratio: 4 / 4.5;
     }
 
-    .craft-copy h2 {
-        font-size: 2rem;
+    .lookbook-info {
+        padding: 20px;
     }
 
-    .custom-order form,
-    .order-section form {
-        gap: 14px;
+    .design-philosophy,
+    .manifesto,
+    .brand-story {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .design-philosophy-content h2,
+    .brand-story-content h2 {
+        font-size: 39px;
+    }
+
+    .manifesto-main {
+        font-size: 39px;
+    }
+
+    .project-cta {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .project-cta h2 {
+        font-size: 40px;
+    }
+
+    body > footer:not(.footer) {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .back-to-top {
+        width: 39px;
+        height: 39px;
+        right: 14px;
+        bottom: 14px;
     }
 }
 
-/* 28 — VERY SMALL PHONES */
+
+/* =========================================================
+   24. VERY SMALL PHONES
+   Designed for narrow screens around 320px
+========================================================= */
 
 @media (max-width: 360px) {
 
-    body {
-        font-size: 14px;
-    }
-
-    section {
-        padding-right: 16px;
-        padding-left: 16px;
+    :root {
+        --page-padding: 15px;
     }
 
     .navbar {
-        padding-right: 16px;
-        padding-left: 16px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
     }
 
     .navbar nav {
-        gap: 7px 12px;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 15px;
     }
 
-    .navbar nav a {
-        font-size: .66rem;
+    .hero h1 {
+        font-size: 46px;
     }
 
-    .hero-content h1 {
-        font-size: 2.55rem;
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
     }
 
-    .hero-orbit {
-        width: 185px;
-        height: 185px;
+    .hero-buttons .btn {
+        width: 100%;
     }
 
-    .store-hero {
-        padding-right: 16px;
-        padding-left: 16px;
+    .project-page h1 {
+        font-size: 45px;
     }
 
-    .store-hero h1 {
-        font-size: 2.6rem;
-    }
-
-    .learning-group,
-    .ecosystem-card,
-    .project-card {
-        padding: 19px 16px;
-    }
-
-    .btn {
-        max-width: 100%;
-        padding: 11px 17px;
+    .project-content h2,
+    .lookbook-heading h2,
+    .project-cta h2 {
+        font-size: 34px;
     }
 }
 
-/* 29 — ACCESSIBILITY */
+
+/* =========================================================
+   25. ACCESSIBILITY AND MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1651,38 +1841,9 @@ iframe {
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
+        animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
     }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* 30 — FINAL SAFETY */
-
-button,
-.btn {
-    cursor: pointer;
-}
-
-input,
-select,
-textarea {
-    max-width: 100%;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid var(--gold-light);
-    outline-offset: 4px;
-}
-
-/* END OF AFT DIGITAL ATELIER STYLESHEET */
-
+   }
+   
