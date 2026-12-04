@@ -2051,3 +2051,27 @@ body > footer:not(.footer) p {
 /* END AfT PREMIUM ANIMATIONS */
 
         
+/* =========================================
+   AfT — GOLDEN SCROLL PROGRESS
+========================================= */
+
+#aft-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    z-index: 100000;
+    background: linear-gradient(
+        90deg,
+        #8F6B32,
+        #C8A45E,
+        #F2EADC
+    );
+    box-shadow: 0 0 12px rgba(200,164,94,0.55);
+    pointer-events: none;
+    transition: width 0.12s linear;
+}
+
+/* END SCROLL PROGRESS 
+   */
