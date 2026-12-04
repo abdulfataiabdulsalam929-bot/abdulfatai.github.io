@@ -332,6 +332,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+    /* 8B. GOLDEN SCROLL PROGRESS BAR */
+
+    const progressBar = document.createElement("div");
+
+    progressBar.id = "aft-scroll-progress";
+
+    document.body.appendChild(progressBar);
+
+    const updateScrollProgress = () => {
+
+        const scrollableHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const progress = scrollableHeight > 0
+            ? (window.scrollY / scrollableHeight) * 100
+            : 0;
+
+        progressBar.style.width =
+            Math.min(100, Math.max(0, progress)) + "%";
+
+    };
+
+    window.addEventListener(
+        "scroll",
+        updateScrollProgress,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        updateScrollProgress
+    );
+
+    updateScrol
+                          lProgress();
 /* =========================================
    END OF AfT UNIFIED INTERACTIVE SYSTEM
 ========================================= */
